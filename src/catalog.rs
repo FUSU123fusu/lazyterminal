@@ -186,8 +186,8 @@ pub fn fonts() -> Vec<FontSpec> {
                     "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/FiraCode.zip",
                 ]),
             ],
-            // TODO: populate with real SHA-256 from Nerd Fonts release page.
-            checksum: Some(Checksum { algorithm: "sha256", hash: "PLACEHOLDER".into() }),
+            // SHA-256 verified from Nerd Fonts v3.4.0 release.
+            checksum: Some(Checksum { algorithm: "sha256", hash: "7cc4ffd8f7a1fc914cdab7b149808298165ff7a7f40e40d82dea9ebe41e8ca0b".into() }),
             gpg_sig: None,
         },
         FontSpec {
@@ -200,8 +200,8 @@ pub fn fonts() -> Vec<FontSpec> {
                     "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip",
                 ]),
             ],
-            // TODO: populate with real SHA-256 from Nerd Fonts release page.
-            checksum: Some(Checksum { algorithm: "sha256", hash: "PLACEHOLDER".into() }),
+            // SHA-256 verified from Nerd Fonts v3.4.0 release.
+            checksum: Some(Checksum { algorithm: "sha256", hash: "76f05ff3ace48a464a6ca57977998784ff7bdbb65a6d915d7e401cd3927c493c".into() }),
             gpg_sig: None,
         },
         FontSpec {
@@ -214,8 +214,8 @@ pub fn fonts() -> Vec<FontSpec> {
                     "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Hack.zip",
                 ]),
             ],
-            // TODO: populate with real SHA-256 from Nerd Fonts release page.
-            checksum: Some(Checksum { algorithm: "sha256", hash: "PLACEHOLDER".into() }),
+            // SHA-256 verified from Nerd Fonts v3.4.0 release.
+            checksum: Some(Checksum { algorithm: "sha256", hash: "8ca33a60c791392d872b80d26c42f2bfa914a480f9eb2d7516d9f84373c36897".into() }),
             gpg_sig: None,
         },
         FontSpec {
@@ -228,8 +228,8 @@ pub fn fonts() -> Vec<FontSpec> {
                     "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip",
                 ]),
             ],
-            // TODO: populate with real SHA-256 from Nerd Fonts release page.
-            checksum: Some(Checksum { algorithm: "sha256", hash: "PLACEHOLDER".into() }),
+            // SHA-256 verified from Nerd Fonts v3.4.0 release.
+            checksum: Some(Checksum { algorithm: "sha256", hash: "13b502ac8c2bd9d3161018064560e23cd42b175bb730780a270975265a19ad57".into() }),
             gpg_sig: None,
         },
         FontSpec {
@@ -242,8 +242,8 @@ pub fn fonts() -> Vec<FontSpec> {
                     "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/CascadiaCode.zip",
                 ]),
             ],
-            // TODO: populate with real SHA-256 from Nerd Fonts release page.
-            checksum: Some(Checksum { algorithm: "sha256", hash: "PLACEHOLDER".into() }),
+            // SHA-256 verified from Nerd Fonts v3.4.0 release.
+            checksum: Some(Checksum { algorithm: "sha256", hash: "8d80993351a0a6b69a998e5c72060b7200c4f1af1f32b3ad4d8cad27c245940e".into() }),
             gpg_sig: None,
         },
         FontSpec {
