@@ -1,0 +1,47 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test
+
+      - name: Run tests with all features
+        run: cargo test --all-features
+
+      - name: Build documentation
+        run: cargo doc --no-deps
+
+      - name: Clippy lint check
+        run: cargo clippy -- -D warnings
+
+      - name: Check format
+        run: cargo fmt --check
+
+      - name: Install cargo-tarpaulin
+        if: matrix.os == 'ubuntu-latest'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-tarpaulin
+
+      - name: Generate coverage report
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo tarpaulin --all-features --out Xml
+
+      - name: Upload coverage to Codecov
+        if: matrix.os == 'ubuntu-latest'
+        uses: codecov/codecov-action@v5
+        with:
+          files: cobertura.xml
+          fail_ci_if_error: false

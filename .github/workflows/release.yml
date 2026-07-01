@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Prepare release artifacts
+        shell: bash
+        run: |
+          OS="${{ runner.os }}"
+          ARCH="x86_64"
+          SRC="target/release/lazyterminal"
+
+          if [ "$OS" = "Windows" ]; then
+            SRC="${SRC}.exe"
+            DST="lazyterminal-${OS,,}-${ARCH}.exe"
+          else
+            DST="lazyterminal-${OS,,}-${ARCH}"
+          fi
+
+          # Rename binary
+          mv "$SRC" "$DST"
+
+          # Generate SHA256 checksum
+          if [ "$OS" = "Windows" ]; then
+            certutil -hashfile "$DST" SHA256 | sed -n '2p' > "${DST}.sha256"
+          else
+            sha256sum "$DST" > "${DST}.sha256"
+          fi
+
+          echo "artifact=$DST" >> "$GITHUB_OUTPUT"
+          echo "checksum=${DST}.sha256" >> "$GITHUB_OUTPUT"
+        id: prepare
+
+      - name: Upload release artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.prepare.outputs.artifact }}
+            ${{ steps.prepare.outputs.checksum }}
+          generate_release_notes: true

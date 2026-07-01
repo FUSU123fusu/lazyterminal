@@ -1,0 +1,36 @@
+[package]
+name = "lazyterminal"
+version = "0.1.0"
+edition = "2021"
+authors = ["lazyterminal"]
+description = "An interactive TUI tool to beautify your terminal: fonts, prompt engines, and a curated CLI toolset."
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "lazyterminal"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+ureq = { version = "2.12", features = ["tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+which = "7"
+toml = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+sha2 = "0.10"
+hex = "0.4"
+clap = { version = "4", features = ["derive"] }
+pgp = "0.14"
+
+[dev-dependencies]
+rand = "0.8"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+codegen-units = 1
+panic = "abort"
