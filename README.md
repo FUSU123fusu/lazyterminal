@@ -8,7 +8,7 @@
 
 2. **Prompt engines / 提示引擎** — Oh My Posh / Oh My Zsh / Oh My Fish / Starship, with official presets *and* hand-tuned `lazyterminal` presets. / 支持 Oh My Posh / Oh My Zsh / Oh My Fish / Starship，包含官方预设和精心调校的 `lazyterminal` 专属预设。
 
-3. **CLI tools / CLI 工具** — pick from a big catalog (tmux/zellij, yazi, thefuck, fastfetch/neofetch, lazygit, btop, eza, fd, fzf, bat, zoxide, ripgrep, atuin, delta, dust, procs, tldr, ...). Definitely not *only* those — the catalog is large and easy to extend. / 从大型工具目录中挑选（tmux/zellij、yazi、thefuck、fastfetch/neofetch、lazygit、btop、eza、fd、fzf、bat、zoxide、ripgrep、atuin、delta、dust、procs、tldr 等）。远不止这些——目录庞大且易于扩展。
+3. **CLI tools / CLI 工具** — pick from a catalog (tmux/zellij, yazi, thefuck, fastfetch/neofetch, lazygit, btop, eza, fd, fzf, bat, zoxide, ripgrep, atuin, delta, dust, procs, tldr, ...). / 从工具目录中挑选（tmux/zellij、yazi、thefuck、fastfetch/neofetch、lazygit、btop、eza、fd、fzf、bat、zoxide、ripgrep、atuin、delta、dust、procs、tldr 等）。
 
 4. **Mirror strategy / 镜像策略** — pick "direct GitHub", "GitHub then mirrors", or "test it for me" — because some networks can't reach GitHub at all. A dozen+ mirrors are bundled. / 选择"直连 GitHub"、"GitHub 后回退镜像"或"自动测试最佳镜像"——因为某些网络环境完全无法访问 GitHub。内置十余个镜像。
 
@@ -18,18 +18,15 @@
 
 ## What's New / 更新内容
 
-This upgrade brings CLI argument parsing, persistent configuration, download verification, and CI/CD.
-
-本次升级新增了命令行参数解析、持久化配置、下载验证和 CI/CD 流水线。
-
 | Feature / 功能 | Description / 说明 |
 |---|---|
 | **CLI flags / 命令行标志** | `--help`, `--version`, `--dry-run`, `--no-color`, `--lang`, `--config`, `--skip-mirror-probe` |
-| **Config file / 配置文件** | `~/.lazyterminal/config.toml` — persistent settings across sessions |
+| **Config file / 配置文件** | `~/.lazyterminal/config.toml` — persistent settings across sessions, auto-saved on Done / 跨会话持久化配置，完成时自动保存 |
 | **SHA-256 checksum / 校验和** | Verify every downloaded file's integrity / 验证每个下载文件的完整性 |
-| **GPG verification / GPG 验证** | Optional third-party release signature verification / 可选第三方发布签名验证 |
-| **CI/CD pipeline / CI/CD 流水线** | Cross-platform test (Ubuntu, Windows, macOS), lint, coverage, and automated release with checksum artifacts |
-| **Tests / 测试** | 92 unit + integration tests covering config, CLI, verification, and wizard state |
+| **GPG verification / GPG 验证** | Standalone module exists (`src/gpg.rs`) but not yet wired into the install flow — planned / 独立模块已存在但尚未接入安装流程——计划中 |
+| **CI/CD workflows / CI/CD 工作流** | Cross-platform test (Ubuntu, Windows, macOS), lint, fmt, doc, and release pipeline configured. Release not yet triggered by tags. / 跨平台测试、lint、格式化、文档和发布流水线已配置。尚未通过标签触发发布。 |
+| **Tests / 测试** | 92 unit + integration tests covering config, CLI, verification, and wizard state / 92 个单元+集成测试覆盖配置、CLI、验证和向导状态 |
+| **Code structure / 代码结构** | `tui.rs` refactored into `src/tui/` (mod, header, render) / `tui.rs` 重构为 `src/tui/` 目录（mod、header、render） |
 
 ---
 
@@ -109,9 +106,9 @@ Every field is optional; missing fields degrade to auto-detected defaults. CLI f
 
 每个发布制品都附带 `.sha256` 校验文件。`lazyterminal` 计算下载文件的哈希值并与期望值对比，拒绝已损坏或被篡改的下载。
 
-**GPG signature (optional) / GPG 签名（可选）** — for advanced users who want to verify release signatures from maintainers using detached PGP signatures. SHA-256 remains the primary verification mechanism.
+**GPG signature (planned) / GPG 签名（计划中）** — a standalone GPG verification module exists in `src/gpg.rs` but is not yet wired into the install flow. SHA-256 remains the primary verification mechanism.
 
-高级用户可使用分离式 PGP 签名验证维护者的发布签名。SHA-256 仍然是主要的验证机制。
+独立的 GPG 验证模块已在 `src/gpg.rs` 中存在，但尚未接入安装流程。SHA-256 仍然是主要的验证机制。
 
 ---
 
@@ -140,15 +137,25 @@ GitHub 的 raw 内容和 releases 在许多地区被封锁或限流。`lazytermi
 
 ## CI/CD
 
-| Badge / 徽章 | Status / 状态 |
+Workflows are configured in `.github/workflows/`:
+
+| Workflow / 工作流 | What it does / 功能 |
 |---|---|
-| **CI** (test, lint, coverage) | Ubuntu, Windows, macOS — `cargo test`, `cargo clippy`, `cargo fmt`, `cargo doc`, code coverage via cargo-tarpaulin + Codecov |
-| **Release** | Triggered on `v*` tags — builds binaries for all 3 platforms, generates SHA-256 checksums, publishes GitHub release with release notes |
-| **Dependabot** | Automated dependency updates |
+| **CI** | Ubuntu, Windows, macOS — `cargo test`, `cargo clippy`, `cargo fmt`, `cargo doc`. Code coverage via `cargo-tarpaulin` + Codecov on Ubuntu. Runs on every push and PR. / 每次推送和 PR 时跨 3 平台运行测试、lint、格式化检查、文档构建。Ubuntu 上运行代码覆盖率报告。 |
+| **Release** | Triggered on `v*` tags — builds binaries for all 3 platforms, generates SHA-256 checksums, publishes GitHub release with release notes. Configured but not yet triggered. / 配置完毕，尚未触发。 |
+| **Dependabot** | Automated dependency updates / 自动依赖更新 |
 
 92 tests (13 unit + 69 binary + 4 cli + 3 config + 3 verify integration) run across 3 OS targets on every push and PR.
 
 92 个测试（13 单元 + 69 二进制 + 4 CLI + 3 配置 + 3 验证集成测试）在每次推送和 PR 时跨 3 个操作系统运行。
+
+---
+
+## Code quality / 代码质量
+
+- `rustfmt.toml` and `clippy.toml` configured / 已配置
+- Command injection hardening applied / 命令注入防护已应用
+- Unsafe FFI usage documented / 不安全 FFI 用法已注释说明
 
 ---
 
